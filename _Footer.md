@@ -1,1 +1,1 @@
-- [MVP Checklist](https://github.com/nverno/doohnibor/wiki/MVP-List)
+1. [MVP Checklist](https://github.com/nverno/doohnibor/wiki/MVP-List)
