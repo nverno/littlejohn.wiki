@@ -2,155 +2,80 @@
 # FSP: Database Schema
 ---
 
-## What information 
-1. Tables
-1. Names of Columns
-1. Validations and indices
-1. Standard vs. Joins Tables
----
-
-## Style
-- schema is written in a table format
-- table name's are `back_ticked`
-- table header column names are **bolded**
-- columns names are lowercased and snaked_cased and back_ticked
-
----
-
-- schema tables written in markdown
-- uploaded to your project repo's wiki page
 ## `users`
 column name     | data type | details
 ----------------|-----------|-----------------------
 `id `             | integer   | not null, primary key
 `username  `      | string    | not null, indexed, unique
+`email  `      | string    | not null, indexed, unique
+`money  `      |  float   | not null, default: 0
 `password_digest` | string    | not null
 `session_token`   | string    | not null, indexed, unique
+`created_at`   | timestamp    | not null
+`updated_at`   | timestamp   | not null
 
----
+- index on `email, unique: true`
+- index on `username, unique: true`
+- index on `session_token, unique: true`
 
-# Where does this go?
-- In the repo for your FSP
-- Go to Wiki tab
-- Create a schema page
-- Paste in your markdown
+## `stocks`
+column name     | data type | details
+----------------|-----------|-----------------------
+`id `             | integer   | not null, primary key
+`name`      | string    | not null, indexed, unique
+`about`      | text    | not null, default: ''
+`created_at`   | timestamp    | not null
+`updated_at`   | timestamp   | not null
 
----
-# One Last Tip
-### ActiveStorage is coming
-- No image_urls saved in database
-- But we do need them on the frontend
----
+- index on `name, unique: true`
 
-## FSP: Normalizing State Shape 
+## `lists`
+column name     | data type | details
+----------------|-----------|-----------------------
+`id `             | integer   | not null, primary key
+`name`      | string    | not null
+`user_id`      | integer    | not null, indexed, foreign_key
+`created_at`   | timestamp    | not null
+`updated_at`   | timestamp   | not null
 
-![Alt_Text](https://media.giphy.com/media/xUOxfpn7hRBX3tE2Hu/giphy.gif)
+- `user_id` references `users`
+- index on `[:user_id, :name], unique: true`
 
----
+## `list_stocks`
+column name     | data type | details
+----------------|-----------|-----------------------
+`list_id`       | integer   | not null, indexed, foreign_key
+`user_id`      | integer    | not null, indexed, foreign_key
+`created_at`   | timestamp    | not null
+`updated_at`   | timestamp   | not null
 
-## Main Points: 
-- Top-level estate shape - entities, ui, session, errors
-- Proper way to store relational data
----
-## Top Level State Shape
-```js
-{
-	entities: {
-		users: {},
-		posts: {}
-	},
-	session: {
-		currentUser: 1
-	},
-	ui: {
-		modalOpen: true
-	},
-	errors: {
-		userErrors: [],
-		sessionErrors: [],
-		postErrors: []
-	}
-}
-```
-- All relational data nested under entities
-- Changes to session, ui,  errors, etc are handled by their own reducers/ slice of state
+- `user_id` references `users`
+- `list_id` references `lists`
+- index on `[:user_id, :list_id], unique: true`
 
----
-# Style
- - State shape is flat!
- - State's keys are camelCased
- - All keys within the values in the state are accessible in the schema
+## `stock_prices`
+column name     | data type | details
+----------------|-----------|-----------------------
+`stock_id`       | integer   | not null, indexed, foreign_key
+`date`         | timestamp    | not null
+`price`         | float   | not null
+`created_at`   | timestamp    | not null
+`updated_at`   | timestamp   | not null
 
- - Sample state is rendered with triple backticks, and the language ```javascript...```). This will display the state as a code block instead of a giant line of text
+- `stock_id` references `stocks`
 
----
-## Storing relational data
-- Store entities by their ID
-- Single source of truth for each entity
-	- No duplicated data
-  - No nested data
-  - State shape should closely resemble schema
-- Joins tables get their own slice of state
-- Redux docs for normalization tips 👍
-  * [normalized state shape](https://redux.js.org/recipes/structuring-reducers/normalizing-state-shape#:~:text=Note%20that%20a%20normalized%20state,passing%20all%20that%20data%20downwards.)
----
-# Joins Tables Get Their Own Slice of State
-### But Why???
-- Recommended by the [Redux Docs][redux]
-- "Any table on the backend should have a slice on the frontend"
-- Avoid multiple sources of truth for relational data
+## `user_stocks`
+column name     | data type | details
+----------------|-----------|-----------------------
+`id`       | integer   | not null, primary_key
+`user_id`       | integer   | not null, indexed, foreign_key
+`stock_id`       | integer   | not null, indexed, foreign_key
+`count`         | integer    | not null, non-negative
+`average_cost`  | float   | not null
+`created_at`   | timestamp    | not null
+`updated_at`   | timestamp   | not null
 
-[redux]:https://redux.js.org/recipes/structuringreducers/normalizingstateshape
-
----
-```js
-{
-entities: {
-  users: {
-    3: {
-      id: 3,
-      name: 'Andy',
-      }
-  },
-  posts: {
-    1: {
-      id: 1,
-      title: 'post 1',
-      authorId: 3,
-    },
-    2: {
-      id: 2,
-      title: 'post 2',
-      authorId: 3,
-    }
-  },
-  postLikes: {
-  	1: {
-    	id: 1,
-      userId: 3,
-      postId: 4
-    }
-  }
-}
-}
-```
----
-
-# Where does this go?
-- In the repo for your FSP
-- Go to Wiki tab
-- Create a sample state page
-- Paste in your markdown
-
----
-
-# Due Dates
-* Schema: W11D3
-* State Shape: W11D3
-* TAs will not provide help on full stack projects until the design documents/proposal are finished!
-
----
-
-# Fin
-![Alt_Text](https://media.giphy.com/media/l4pTjOu0NsrLApt0Q/giphy.gif)
+- `user_id` references `users`
+- `stock_id` references `stocks`
+- index on `[:user_id, :stock_id], unique: true`
 
