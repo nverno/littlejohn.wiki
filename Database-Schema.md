@@ -43,6 +43,7 @@ column name     | data type | details
 ## `list_stocks`
 column name     | data type | details
 ----------------|-----------|-----------------------
+`id `             | integer   | not null, primary key
 `list_id`       | integer   | not null, indexed, foreign_key
 `user_id`      | integer    | not null, indexed, foreign_key
 `created_at`   | timestamp    | not null
@@ -55,6 +56,7 @@ column name     | data type | details
 ## `stock_prices`
 column name     | data type | details
 ----------------|-----------|-----------------------
+`id `             | integer   | not null, primary key
 `stock_id`       | integer   | not null, indexed, foreign_key
 `date`         | timestamp    | not null
 `price`         | float   | not null
