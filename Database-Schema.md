@@ -1,7 +1,6 @@
 
 # FSP: Database Schema
 ---
-
 ## `users`
 column name     | data type | details
 ----------------|-----------|-----------------------
@@ -70,7 +69,7 @@ column name     | data type | details
 `id`       | integer   | not null, primary_key
 `user_id`       | integer   | not null, indexed, foreign_key
 `stock_id`       | integer   | not null, indexed, foreign_key
-`count`         | integer    | not null, non-negative
+`shares`         | float    | not null, non-negative
 `average_cost`  | float   | not null
 `created_at`   | timestamp    | not null
 `updated_at`   | timestamp   | not null
@@ -79,3 +78,19 @@ column name     | data type | details
 - `stock_id` references `stocks`
 - index on `[:user_id, :stock_id], unique: true`
 
+## `transactions`
+column name     | data type | details
+----------------|-----------|-----------------------
+`id`       | integer   | not null, primary_key
+`user_id`       | integer   | not null, indexed, foreign_key
+`stock_id`       | integer   | not null, indexed, foreign_key
+`value`         | float    | not null
+`type`           | string | not null, in ['buy', 'sell']
+`status`           | string | not null, in ['cancelled', 'filled', 'pending']
+`filled_at`   | timestamp   | not null
+`created_at`   | timestamp    | not null
+`updated_at`   | timestamp   | not null
+
+- `user_id` references `users`
+- `stock_id` references `stocks`
+- note: `value` is shares for a sell and dollars for a buy
