@@ -1,4 +1,4 @@
-# Backend Routes __*TODO*__
+# Backend Routes
 
 ## HTML
 
@@ -7,22 +7,23 @@
 ## API Endpoints
 
 ### `users`
-+ `GET /api/users` - returns the user information of displayed chirps and for the User Search feature
++ `GET /api/users/:id` - returns the user's information
 + `POST /api/users` - sign up
++ `PATCH /api/users/:id` - update user info
 
 ### `session`
 + `POST /api/session` - log in
 + `DELETE /api/session` - log out
 
-### `chirps`
-+ `GET /api/chirps` - returns relevant chirps (filtered by `data`/`params`)
-+ `GET /api/chirps/:id` - returns chirp
-+ `POST /api/chirps` - creates a chirp
-+ `PATCH /api/chirps/:id` - edit a chirp
-+ `DELETE /api/chirps/:id` - remove a chirp
+### `lists`
++ `GET /api/lists` - returns relevant lists (filtered by `data`/`params`)
++ `GET /api/:userId/lists` - return user lists
++ `GET /api/:userId/lists/:id` - return list data
++ `POST /api/:userId/lists` - create a list
++ `PATCH /api/lists/:id` - edit list
++ `DELETE /api/lists/:id` - delete list
 
-### `likes`
-+ `POST /api/likes` - like a chirp
-+ `DELETE /api/likes/:id` - unlike a chirp
-
-Note: likes does not include a `GET` route because we will have these routes render the `api/chirps/show.json.jbuilder` view. See [Sample State](sample-state). 
+### `stocks`
++ `GET /api/stocks` - returns relevant stocks (filtered by `data`/`params`)
++ `GET /api/stocks/:id` - returns stock data
++ `GET /api/stocks/search/:id` - returns stock data using searchbar
