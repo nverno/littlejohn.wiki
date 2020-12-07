@@ -1,11 +1,5 @@
 # Sample State
 
-## FSP: Normalizing State Shape 
-
-![Alt_Text](https://media.giphy.com/media/xUOxfpn7hRBX3tE2Hu/giphy.gif)
-
----
-
 ## Main Points: 
 - Top-level estate shape - entities, ui, session, errors
 - Proper way to store relational data
