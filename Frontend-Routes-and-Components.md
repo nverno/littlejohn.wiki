@@ -1,0 +1,37 @@
+## Frontend Routes
++ `/`
+  + `Splash`
+  + `Search`
++ `/login`
+  + `SessionForm`
++ `/signup`
+  + `SessionForm`
++ `/account`
+  + `Account`
+    + `StocksIndex`
+      + `StocksIndexItem`
++ `/portfolio`
+  + `PortfolioGraph`
+  + `PortfolioSidebar`
+    + `SidebarStocksIndex`
+      + `SidebarStocksIndexItem`
+    + `SidebarListIndex`
+      + `SidebarListItem`
+  + `ListTags`
+  + `NewsIndex`
+    + `NewsItem`
++ `/stocks/:stockId`
+  + `StockGraph`
+  + `SidebarTransaction`
+  + `ListTags`
+  + `NewsIndex`
+    + `NewsItem`
++ `/lists/new`
+  + `ListForm`
++ `/lists/:listId`
+  + `SidebarListIndex`
+    + `SidebarListItem`
+  + `ListIndex`
+    + `ListIndexItem`
++ `/lists/:listId/edit`
+  + `EditListForm`
