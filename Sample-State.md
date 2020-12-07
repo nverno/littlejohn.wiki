@@ -11,6 +11,7 @@
     assets: {
       AMZN: {
         id: 1,
+        type: 'stock',
         symbol: 'AMZN',
         price: 3159.20,
         percentChange: 1.55,
@@ -18,6 +19,7 @@
       },
       TSLA: {
         id: 100,
+        type: 'stock',
         symbol: 'TSLA',
         price: 598.98,
         percentChange: 0.95,
@@ -28,35 +30,37 @@
     lists: {
       1: {
         id: 1,
-        name: 'tech'
+        name: 'tech',
+        assets: [1, 100],
       },
       2: {
         id: 2,
-        name: 'movers'
+        name: 'movers',
+        assets: [1]
       },
       // ...
     },
-    popular: {
+    transactions: {
       1: {
         id: 1,
-        name: 'tech',
-      },
-      3: {
-        id: 3,
-        name: '100 Most Popular'
+        transactionType: 'buy',
+        amount: 2.5,
+        symbol: 'AMZN',
+        assetType: 'stock',
+        status: 'filled',
+      }
+    },
+    listTags: [1, 2],                             // Public lists
+    news: [
+      {
+        articleName: 'AppAcademy graduates most sought after job candidates',
+        timestamp: '123456789',
+        articleUrl: 'appacademy.io',
+        relevantAssets: ['GOOGL'],
       },
       // ...
-    },
+    ],
   },
-  news: [
-    {
-      articleName: 'AppAcademy graduates most sought after job candidates',
-      timestamp: '123456789',
-      articleUrl: 'appacademy.io',
-      relevantAssets: ['GOOGL'],
-    },
-    // ...
-  ],
   session: {
     currentUser: {
       id: 1,
@@ -71,6 +75,7 @@
     theme: 'dark',
     expandedLists: [1, 2],
     assetDisplay: 'percent',
+    editListModal: false,
   }
 }
 ```
