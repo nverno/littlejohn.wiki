@@ -2,3 +2,4 @@
 1. [MVP Checklist](https://github.com/nverno/doohnibor/wiki/MVP-List)
 1. [Database schema](https://github.com/nverno/doohnibor/wiki/Database-Schema)
 1. [Sample State](https://github.com/nverno/doohnibor/wiki/Sample-State)
+1. [Frontend Routes/Components](https://github.com/nverno/merrymen/wiki/Frontend-Routes-and-Components)
