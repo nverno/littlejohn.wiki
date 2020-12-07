@@ -17,9 +17,9 @@
 
 ### `lists`
 + `GET /api/lists` - returns relevant lists (filtered by `data`/`params`)
-+ `GET /api/:userId/lists` - return user lists
-+ `GET /api/:userId/lists/:id` - return list data
-+ `POST /api/:userId/lists` - create a list
++ `GET /api/:user_id/lists` - return user lists
++ `GET /api/:user_id/lists/:id` - return list data
++ `POST /api/:user_id/lists` - create a list
 + `PATCH /api/lists/:id` - edit list
 + `DELETE /api/lists/:id` - delete list
 
